@@ -1615,8 +1615,7 @@ const CONFIG = {
   effectImg: "IG/EFF.png",
 
   starCount:      window.innerWidth <= 768 ? 80 : 200,
-  sakuraInterval: window.innerWidth <= 768 ? 1400 : 600,
-  sakuraEmoji:    "🌸",
+  glyphInterval:  window.innerWidth <= 768 ? 1400 : 600,
 }
 
 // ── Mobile Mode: apply saved state ASAP, before particles/canvas init ──
@@ -1905,23 +1904,7 @@ function spawnGlyph() {
   ], { duration: dur, easing: "ease-in-out", fill: "forwards" })
   setTimeout(() => el.remove(), dur)
 }
-setInterval(spawnGlyph, CONFIG.sakuraInterval)
-
-// ── Sakura particles ──
-function spawnSakura() {
-  if (document.body.classList.contains("mobile-mode")) return
-  const el = document.createElement("div")
-  el.textContent = CONFIG.sakuraEmoji
-  el.style.cssText = `position:fixed;top:-30px;left:${Math.random()*100}%;font-size:${12+Math.random()*10}px;
-    pointer-events:none;z-index:5;animation:sakuraFall ${4+Math.random()*4}s linear forwards`
-  document.body.appendChild(el)
-  setTimeout(() => el.remove(), 8000)
-}
-// Inject sakura keyframes
-const style = document.createElement("style")
-style.textContent = `@keyframes sakuraFall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}`
-document.head.appendChild(style)
-setInterval(spawnSakura, CONFIG.sakuraInterval + 200)
+setInterval(spawnGlyph, CONFIG.glyphInterval)
 
 // ── Toast ──
 function toast(msg, dur = 2000) {
